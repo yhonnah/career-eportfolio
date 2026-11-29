@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
+    } catch {}
+  </script>
   <title>Yohann Elijah C. Rigo — Career e-Portfolio</title>
   <meta name="description" content="Career e-Portfolio of Yohann Elijah C. Rigo — BS Computer Engineering student at De La Salle University - Manila specializing in Full-Stack Development, IT Solutions, Hardware, and AI." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
