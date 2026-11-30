@@ -46,6 +46,7 @@
   <main id="main-content">
     <!-- Hero -->
     <section class="hero section" id="about">
+      <canvas class="hero-canvas" id="heroSignalCanvas" aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div>
           <p class="hero-role">BS Computer Engineering, Class of 2027, De La Salle University Manila</p>
@@ -153,7 +154,19 @@
           </div>
 
           <div class="resume-card">
-            <h3>Skills Matrix</h3>
+            <div class="skills-head">
+              <h3>Skills Matrix</h3>
+              <div class="domain-cube-scene" title="Hover to pause 3D domain cube" aria-hidden="true">
+                <div class="domain-cube">
+                  <span class="cube-face cube-front">Full-Stack</span>
+                  <span class="cube-face cube-back">IoT / ESP32</span>
+                  <span class="cube-face cube-right">PyTorch AI</span>
+                  <span class="cube-face cube-left">Signals</span>
+                  <span class="cube-face cube-top">Unity AR</span>
+                  <span class="cube-face cube-bottom">Ops</span>
+                </div>
+              </div>
+            </div>
             <div class="skill-group">
               <h4>Technical &amp; Programming</h4>
               <div class="chips">
@@ -221,17 +234,19 @@
           </button>
           <div class="projects-grid" id="projectsGrid">
             <article class="project-card" data-category="hardware" data-skills="iot,esp32,c,c++">
-              <div class="project-media">
-                <div class="media-placeholder media-visual">
-                  <span>AR Navigation Preview</span>
-                  <small>DLSU Manila indoor pathfinding thesis</small>
+              <div class="project-media project-media-3d">
+                <div class="project-media-inner">
+                  <div class="media-face media-front media-placeholder media-visual">
+                    <span>AR Navigation Preview</span>
+                    <small>DLSU Manila indoor pathfinding thesis</small>
+                  </div>
+                  <ol class="media-face media-back pipeline-view">
+                    <li><span>01</span> ESP32 BLE &amp; Wi-Fi RSSI</li>
+                    <li><span>02</span> Indoor Fingerprinting</li>
+                    <li><span>03</span> Accessible Pathfinding</li>
+                    <li><span>04</span> Unity AR Overlay</li>
+                  </ol>
                 </div>
-                <ol class="pipeline-view" hidden>
-                  <li><span>01</span> ESP32 BLE &amp; Wi-Fi RSSI</li>
-                  <li><span>02</span> Indoor Fingerprinting</li>
-                  <li><span>03</span> Accessible Pathfinding</li>
-                  <li><span>04</span> Unity AR Overlay</li>
-                </ol>
               </div>
               <div class="project-body">
                 <div class="project-tags">
@@ -253,14 +268,16 @@
             </article>
 
             <article class="project-card" data-category="software" data-skills="php,sql,mysql,html,css,tailwind,javascript">
-              <div class="project-media project-media-img">
-                <img class="media-visual" src="assets/asterisko-screenshot.png" alt="Asterisko Artisan Coffee Inventory Management System login screen" loading="lazy" decoding="async" />
-                <ol class="pipeline-view" hidden>
-                  <li><span>01</span> Offline Client &amp; OCR</li>
-                  <li><span>02</span> Role-Guarded Auth</li>
-                  <li><span>03</span> PHP &amp; MySQL (Aiven)</li>
-                  <li><span>04</span> Variance &amp; PO Reports</li>
-                </ol>
+              <div class="project-media project-media-3d project-media-img">
+                <div class="project-media-inner">
+                  <img class="media-face media-front media-visual" src="assets/asterisko-screenshot.png" alt="Asterisko Artisan Coffee Inventory Management System login screen" loading="lazy" decoding="async" />
+                  <ol class="media-face media-back pipeline-view">
+                    <li><span>01</span> Offline Client &amp; OCR</li>
+                    <li><span>02</span> Role-Guarded Auth</li>
+                    <li><span>03</span> PHP &amp; MySQL (Aiven)</li>
+                    <li><span>04</span> Variance &amp; PO Reports</li>
+                  </ol>
+                </div>
               </div>
               <div class="project-body">
                 <div class="project-tags">
@@ -282,17 +299,19 @@
             </article>
 
             <article class="project-card" data-category="software" data-skills="python,pytorch,ai">
-              <a href="https://colab.research.google.com/drive/1py-OdP1g1r0ZbUcYqXlzZsgDCe9KtLC0" target="_blank" rel="noopener noreferrer" class="project-media">
-                <div class="media-placeholder media-visual">
-                  <span>LeakCNN2D Acoustic Classifier</span>
-                  <small>90.99% Accuracy, 90.33% Macro-F1, 100% Leak Recall</small>
+              <a href="https://colab.research.google.com/drive/1py-OdP1g1r0ZbUcYqXlzZsgDCe9KtLC0" target="_blank" rel="noopener noreferrer" class="project-media project-media-3d">
+                <div class="project-media-inner">
+                  <div class="media-face media-front media-placeholder media-visual">
+                    <span>LeakCNN2D Acoustic Classifier</span>
+                    <small>90.99% Accuracy, 90.33% Macro-F1, 100% Leak Recall</small>
+                  </div>
+                  <ol class="media-face media-back pipeline-view">
+                    <li><span>01</span> WAV Audio (4,096 Hz)</li>
+                    <li><span>02</span> 64-Band Log-Mel</li>
+                    <li><span>03</span> SpecAugment &amp; 2D CNN</li>
+                    <li><span>04</span> Leak / No Leak (100% Recall)</li>
+                  </ol>
                 </div>
-                <ol class="pipeline-view" hidden>
-                  <li><span>01</span> WAV Audio (4,096 Hz)</li>
-                  <li><span>02</span> 64-Band Log-Mel</li>
-                  <li><span>03</span> SpecAugment &amp; 2D CNN</li>
-                  <li><span>04</span> Leak / No Leak (100% Recall)</li>
-                </ol>
               </a>
               <div class="project-body">
                 <div class="project-tags">
@@ -314,17 +333,19 @@
             </article>
 
             <article class="project-card" data-category="software" data-skills="python,ai,lightgbm,optuna">
-              <div class="project-media">
-                <div class="media-placeholder media-visual">
-                  <span>UTokyo GCI World 2026</span>
-                  <small>LightGBM, Optuna, K-Fold Cross-Validation</small>
+              <div class="project-media project-media-3d">
+                <div class="project-media-inner">
+                  <div class="media-face media-front media-placeholder media-visual">
+                    <span>UTokyo GCI World 2026</span>
+                    <small>LightGBM, Optuna, K-Fold Cross-Validation</small>
+                  </div>
+                  <ol class="media-face media-back pipeline-view">
+                    <li><span>01</span> Credit Feature Eng.</li>
+                    <li><span>02</span> K-Fold Validation</li>
+                    <li><span>03</span> Optuna + LightGBM</li>
+                    <li><span>04</span> Default Risk Output</li>
+                  </ol>
                 </div>
-                <ol class="pipeline-view" hidden>
-                  <li><span>01</span> Credit Feature Eng.</li>
-                  <li><span>02</span> K-Fold Validation</li>
-                  <li><span>03</span> Optuna + LightGBM</li>
-                  <li><span>04</span> Default Risk Output</li>
-                </ol>
               </div>
               <div class="project-body">
                 <div class="project-tags">

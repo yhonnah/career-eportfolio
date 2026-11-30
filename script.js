@@ -226,24 +226,113 @@
     });
   });
 
-  // Project pipeline toggles
+  // Project 3D pipeline card flip
   document.querySelectorAll(".pipeline-toggle").forEach((btn) => {
     btn.addEventListener("click", () => {
       const card = btn.closest(".project-card");
       if (!card) return;
       const media = card.querySelector(".project-media");
-      const visual = card.querySelector(".media-visual");
-      const pipeline = card.querySelector(".pipeline-view");
-      if (!media || !visual || !pipeline) return;
+      if (!media) return;
 
       const open = btn.getAttribute("aria-expanded") !== "true";
       btn.setAttribute("aria-expanded", String(open));
       btn.textContent = open ? "View preview" : "View pipeline";
-      visual.hidden = open;
-      pipeline.hidden = !open;
       media.classList.toggle("is-pipeline", open);
     });
   });
+
+  // Pointer-tracked 3D tilt on cards & headshot (respects reduced motion)
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reducedMotion) {
+    document.querySelectorAll(".hero-photo-card, .pillar-card, .project-card").forEach((el) => {
+      el.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-2px)`;
+      });
+      el.addEventListener("pointerleave", () => {
+        el.style.transform = "";
+      });
+    });
+  }
+
+  // Hero animated signal-wave & circuit canvas
+  const canvas = document.getElementById("heroSignalCanvas");
+  if (canvas && canvas.getContext) {
+    const ctx = canvas.getContext("2d");
+    let w = 0;
+    let h = 0;
+    let phase = 0;
+    let mouseRatio = 0.5;
+
+    const resizeCanvas = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    const heroEl = document.getElementById("about");
+    if (heroEl) {
+      heroEl.addEventListener("pointermove", (e) => {
+        const r = heroEl.getBoundingClientRect();
+        mouseRatio = (e.clientY - r.top) / Math.max(1, r.height);
+      });
+    }
+
+    const drawSignal = () => {
+      ctx.clearRect(0, 0, w, h);
+      const styles = getComputedStyle(document.documentElement);
+      const accent = styles.getPropertyValue("--color-accent").trim() || "#4b6b94";
+      const rule = styles.getPropertyValue("--color-rule").trim() || "#999";
+
+      // Subtle circuit grid dots
+      ctx.fillStyle = rule;
+      for (let x = 24; x < w; x += 48) {
+        for (let y = 24; y < h; y += 48) {
+          ctx.fillRect(x, y, 1.5, 1.5);
+        }
+      }
+
+      // Multi-harmonic signal waves
+      for (let layer = 0; layer < 2; layer++) {
+        ctx.beginPath();
+        ctx.strokeStyle = layer === 0 ? accent : rule;
+        ctx.lineWidth = layer === 0 ? 1.6 : 1;
+        const amp = (14 + layer * 10) * (0.7 + mouseRatio * 0.6);
+        const freq = 0.008 + layer * 0.004;
+        const yBase = h * (0.35 + layer * 0.28);
+
+        for (let x = 0; x <= w; x += 6) {
+          const y =
+            yBase +
+            Math.sin(x * freq + phase + layer * 1.4) * amp +
+            Math.cos(x * freq * 0.5 - phase * 0.7) * (amp * 0.4);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+    };
+
+    if (reducedMotion) {
+      drawSignal();
+    } else {
+      const tick = () => {
+        phase += 0.018;
+        drawSignal();
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  }
 
   // Scroll-progress trace & active nav section highlight
   const scrollTrace = document.getElementById("scrollTrace");
