@@ -31,7 +31,7 @@
     }
     const effective = getEffectiveScheme();
     if (themeIcon) {
-      themeIcon.textContent = effective === "dark" ? "☀" : "☾";
+      themeIcon.textContent = effective === "dark" ? "Light" : "Dark";
     }
     if (themeToggle) {
       themeToggle.setAttribute("aria-pressed", String(effective === "dark"));
@@ -63,7 +63,6 @@
 
   systemDarkQuery.addEventListener("change", syncThemeUI);
 
-  // Mobile nav toggle
   if (navToggle && navLinks) {
     navToggle.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("open");
@@ -78,7 +77,6 @@
     });
   }
 
-  // Academic project filter tabs
   const filterBtns = document.querySelectorAll(".filter-btn");
   const projectCards = document.querySelectorAll(".project-card");
 
@@ -99,7 +97,6 @@
     });
   });
 
-  // Horizontal carousel arrow helper with auto-hide at bounds
   const carouselUpdaters = [];
   const initCarousel = (trackId, prevId, nextId, cardSelector) => {
     const track = document.getElementById(trackId);
