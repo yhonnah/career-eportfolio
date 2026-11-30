@@ -79,6 +79,7 @@
           <div class="contact-strip">
             <span>Quezon City, Metro Manila</span>
             <a href="mailto:rigoyohann@gmail.com">rigoyohann@gmail.com</a>
+            <button type="button" class="copy-email-btn" id="copyEmailBtn" data-email="rigoyohann@gmail.com">Copy email</button>
             <a href="tel:+639278605075">+63 927 860 5075</a>
           </div>
         </div>
@@ -86,9 +87,9 @@
         <div class="hero-photo-card">
           <img src="assets/headshot.jpg" alt="Yohann Elijah C. Rigo" class="hero-headshot" width="400" height="410" fetchpriority="high" decoding="async" />
           <div class="track-bar" aria-label="Core disciplines">
-            <span class="track-cell track-software">Software &amp; AI</span>
-            <span class="track-cell track-hardware">IoT &amp; Hardware</span>
-            <span class="track-cell track-ops">Leadership</span>
+            <a href="#academic" class="track-cell track-software" data-jump-filter="software">Software &amp; AI</a>
+            <a href="#academic" class="track-cell track-hardware" data-jump-filter="hardware">IoT &amp; Hardware</a>
+            <a href="#experience" class="track-cell track-ops">Leadership</a>
           </div>
         </div>
       </div>
@@ -218,7 +219,7 @@
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
           </button>
           <div class="projects-grid" id="projectsGrid">
-            <article class="project-card" data-category="hardware">
+            <article class="project-card" data-category="hardware" data-skills="iot,esp32,c,c++">
               <div class="project-media">
                 <div class="media-placeholder">
                   <span>AR Navigation Preview</span>
@@ -243,7 +244,7 @@
               </div>
             </article>
 
-            <article class="project-card" data-category="software">
+            <article class="project-card" data-category="software" data-skills="php,sql,mysql,html,css,tailwind,javascript">
               <div class="project-media project-media-img">
                 <img src="assets/asterisko-screenshot.png" alt="Asterisko Artisan Coffee Inventory Management System login screen" loading="lazy" decoding="async" />
               </div>
@@ -265,7 +266,7 @@
               </div>
             </article>
 
-            <article class="project-card" data-category="software">
+            <article class="project-card" data-category="software" data-skills="python,pytorch,ai">
               <a href="https://colab.research.google.com/drive/1py-OdP1g1r0ZbUcYqXlzZsgDCe9KtLC0" target="_blank" rel="noopener noreferrer" class="project-media">
                 <div class="media-placeholder">
                   <span>LeakCNN2D Acoustic Classifier</span>
@@ -290,7 +291,7 @@
               </div>
             </article>
 
-            <article class="project-card" data-category="software">
+            <article class="project-card" data-category="software" data-skills="python,ai,lightgbm,optuna">
               <div class="project-media">
                 <div class="media-placeholder">
                   <span>UTokyo GCI World 2026</span>

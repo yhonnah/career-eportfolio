@@ -145,4 +145,84 @@
       requestAnimationFrame(() => carouselUpdaters.forEach((fn) => fn()));
     });
   });
+
+  // Hero track-bar quick filter jumps
+  document.querySelectorAll("[data-jump-filter]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const targetFilter = link.getAttribute("data-jump-filter");
+      const btn = document.querySelector(`.filter-btn[data-filter="${targetFilter}"]`);
+      if (btn) btn.click();
+    });
+  });
+
+  // Copy email micro-interaction
+  const copyBtn = document.getElementById("copyEmailBtn");
+  if (copyBtn && navigator.clipboard) {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(copyBtn.dataset.email || "");
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => {
+          copyBtn.textContent = "Copy email";
+        }, 1800);
+      } catch {}
+    });
+  }
+
+  // Interactive skill chips highlight matching projects
+  const skillMap = {
+    python: "python",
+    "c / c++": "c",
+    php: "php",
+    "sql / mysql": "sql",
+    "html / css": "html",
+    javascript: "javascript",
+    "iot / esp32": "iot",
+    "tailwind css": "tailwind",
+  };
+
+  document.querySelectorAll(".skill-group .chip").forEach((chip) => {
+    const key = skillMap[chip.textContent.trim().toLowerCase()];
+    if (!key) return;
+    chip.classList.add("is-interactive");
+    chip.setAttribute("tabindex", "0");
+    chip.setAttribute("role", "button");
+    chip.setAttribute("aria-pressed", "false");
+
+    const toggleSkill = () => {
+      const wasActive = chip.classList.contains("is-active");
+      document.querySelectorAll(".skill-group .chip.is-active").forEach((c) => {
+        c.classList.remove("is-active");
+        c.setAttribute("aria-pressed", "false");
+      });
+      projectCards.forEach((card) => card.classList.remove("is-highlighted"));
+      if (wasActive) return;
+
+      chip.classList.add("is-active");
+      chip.setAttribute("aria-pressed", "true");
+      const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+      if (allBtn) allBtn.click();
+
+      const match = Array.from(projectCards).find((card) =>
+        (card.dataset.skills || "").split(",").includes(key)
+      );
+      projectCards.forEach((card) => {
+        if ((card.dataset.skills || "").split(",").includes(key)) {
+          card.classList.add("is-highlighted");
+        }
+      });
+      if (match) {
+        document.getElementById("academic")?.scrollIntoView({ behavior: "smooth" });
+        match.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+      }
+    };
+
+    chip.addEventListener("click", toggleSkill);
+    chip.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleSkill();
+      }
+    });
+  });
 })();
