@@ -225,4 +225,58 @@
       }
     });
   });
+
+  // Project pipeline toggles
+  document.querySelectorAll(".pipeline-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const card = btn.closest(".project-card");
+      if (!card) return;
+      const media = card.querySelector(".project-media");
+      const visual = card.querySelector(".media-visual");
+      const pipeline = card.querySelector(".pipeline-view");
+      if (!media || !visual || !pipeline) return;
+
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "View preview" : "View pipeline";
+      visual.hidden = open;
+      pipeline.hidden = !open;
+      media.classList.toggle("is-pipeline", open);
+    });
+  });
+
+  // Scroll-progress trace & active nav section highlight
+  const scrollTrace = document.getElementById("scrollTrace");
+  const updateScrollTrace = () => {
+    if (!scrollTrace) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    scrollTrace.style.transform = `scaleX(${ratio})`;
+  };
+  window.addEventListener("scroll", updateScrollTrace, { passive: true });
+  updateScrollTrace();
+
+  const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  const observedSections = navAnchors
+    .map((a) => document.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
+
+  if (observedSections.length && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = `#${entry.target.id}`;
+          navAnchors.forEach((a) => {
+            const match = a.getAttribute("href") === id;
+            a.classList.toggle("is-current", match);
+            if (match) a.setAttribute("aria-current", "location");
+            else a.removeAttribute("aria-current");
+          });
+        });
+      },
+      { rootMargin: "-30% 0px -55% 0px" }
+    );
+    observedSections.forEach((sec) => observer.observe(sec));
+  }
 })();

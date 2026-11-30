@@ -126,6 +126,18 @@ code {
   border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 
+.scroll-trace {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
 .nav-container {
   width: min(1160px, 92%);
   margin-inline: auto;
@@ -174,8 +186,10 @@ code {
   border-bottom: 2px solid transparent;
 }
 
-.nav-links a:hover {
-  border-bottom-color: var(--color-ink);
+.nav-links a:hover,
+.nav-links a.is-current {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-ink);
 }
 
 .nav-toggle {
@@ -712,6 +726,67 @@ code {
 .project-media-img {
   padding: 0;
   display: block;
+}
+
+.project-media-img.is-pipeline {
+  padding: var(--space-sm);
+  display: grid;
+  background-color: var(--color-paper-2);
+}
+
+.media-visual[hidden],
+.pipeline-view[hidden] {
+  display: none;
+}
+
+.pipeline-view {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xs);
+  text-align: left;
+}
+
+.pipeline-view li {
+  padding: var(--space-xs);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-input);
+  background-color: var(--color-paper-3);
+  font: 600 var(--text-xs)/1.25 var(--font-body);
+  color: var(--color-ink);
+}
+
+.pipeline-view li span {
+  display: block;
+  font-family: var(--font-outlier);
+  color: var(--color-accent);
+  margin-bottom: var(--space-3xs);
+}
+
+.pipeline-toggle {
+  margin-left: auto;
+  padding: var(--space-2xs) var(--space-xs);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-input);
+  background-color: var(--color-paper-2);
+  color: var(--color-ink);
+  font: 600 var(--text-xs)/1.2 var(--font-body);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.pipeline-toggle:hover,
+.pipeline-toggle[aria-expanded="true"] {
+  background-color: var(--color-accent-3);
+  color: var(--color-accent-3-ink);
+  border-color: var(--color-ink);
+}
+
+.pipeline-toggle:active {
+  transform: translateY(1px);
 }
 
 .project-media-img img {

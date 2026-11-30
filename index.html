@@ -40,6 +40,7 @@
         </li>
       </ul>
     </nav>
+    <div class="scroll-trace" id="scrollTrace" aria-hidden="true"></div>
   </header>
 
   <main id="main-content">
@@ -221,16 +222,23 @@
           <div class="projects-grid" id="projectsGrid">
             <article class="project-card" data-category="hardware" data-skills="iot,esp32,c,c++">
               <div class="project-media">
-                <div class="media-placeholder">
+                <div class="media-placeholder media-visual">
                   <span>AR Navigation Preview</span>
                   <small>DLSU Manila indoor pathfinding thesis</small>
                 </div>
+                <ol class="pipeline-view" hidden>
+                  <li><span>01</span> ESP32 BLE &amp; Wi-Fi RSSI</li>
+                  <li><span>02</span> Indoor Fingerprinting</li>
+                  <li><span>03</span> Accessible Pathfinding</li>
+                  <li><span>04</span> Unity AR Overlay</li>
+                </ol>
               </div>
               <div class="project-body">
                 <div class="project-tags">
                   <span class="tag">Degree Thesis</span>
                   <span class="tag">Augmented Reality</span>
                   <span class="tag">Accessibility</span>
+                  <button type="button" class="pipeline-toggle" aria-expanded="false">View pipeline</button>
                 </div>
                 <h3>AR Campus Navigation Guide, DLSU Manila</h3>
                 <p>
@@ -246,13 +254,20 @@
 
             <article class="project-card" data-category="software" data-skills="php,sql,mysql,html,css,tailwind,javascript">
               <div class="project-media project-media-img">
-                <img src="assets/asterisko-screenshot.png" alt="Asterisko Artisan Coffee Inventory Management System login screen" loading="lazy" decoding="async" />
+                <img class="media-visual" src="assets/asterisko-screenshot.png" alt="Asterisko Artisan Coffee Inventory Management System login screen" loading="lazy" decoding="async" />
+                <ol class="pipeline-view" hidden>
+                  <li><span>01</span> Offline Client &amp; OCR</li>
+                  <li><span>02</span> Role-Guarded Auth</li>
+                  <li><span>03</span> PHP &amp; MySQL (Aiven)</li>
+                  <li><span>04</span> Variance &amp; PO Reports</li>
+                </ol>
               </div>
               <div class="project-body">
                 <div class="project-tags">
                   <span class="tag">Capstone Project</span>
                   <span class="tag">Full-Stack</span>
                   <span class="tag">PHP, MySQL, Tailwind</span>
+                  <button type="button" class="pipeline-toggle" aria-expanded="false">View pipeline</button>
                 </div>
                 <h3>Asterisko Artisan Coffee Inventory System</h3>
                 <p>
@@ -268,16 +283,23 @@
 
             <article class="project-card" data-category="software" data-skills="python,pytorch,ai">
               <a href="https://colab.research.google.com/drive/1py-OdP1g1r0ZbUcYqXlzZsgDCe9KtLC0" target="_blank" rel="noopener noreferrer" class="project-media">
-                <div class="media-placeholder">
+                <div class="media-placeholder media-visual">
                   <span>LeakCNN2D Acoustic Classifier</span>
                   <small>90.99% Accuracy, 90.33% Macro-F1, 100% Leak Recall</small>
                 </div>
+                <ol class="pipeline-view" hidden>
+                  <li><span>01</span> WAV Audio (4,096 Hz)</li>
+                  <li><span>02</span> 64-Band Log-Mel</li>
+                  <li><span>03</span> SpecAugment &amp; 2D CNN</li>
+                  <li><span>04</span> Leak / No Leak (100% Recall)</li>
+                </ol>
               </a>
               <div class="project-body">
                 <div class="project-tags">
                   <span class="tag">Collaborative Research</span>
                   <span class="tag">Deep Learning</span>
                   <span class="tag">PyTorch, Optuna</span>
+                  <button type="button" class="pipeline-toggle" aria-expanded="false">View pipeline</button>
                 </div>
                 <h3>Water Pipeline Leak Detection (Custom 2D CNN)</h3>
                 <p>
@@ -293,15 +315,22 @@
 
             <article class="project-card" data-category="software" data-skills="python,ai,lightgbm,optuna">
               <div class="project-media">
-                <div class="media-placeholder">
+                <div class="media-placeholder media-visual">
                   <span>UTokyo GCI World 2026</span>
                   <small>LightGBM, Optuna, K-Fold Cross-Validation</small>
                 </div>
+                <ol class="pipeline-view" hidden>
+                  <li><span>01</span> Credit Feature Eng.</li>
+                  <li><span>02</span> K-Fold Validation</li>
+                  <li><span>03</span> Optuna + LightGBM</li>
+                  <li><span>04</span> Default Risk Output</li>
+                </ol>
               </div>
               <div class="project-body">
                 <div class="project-tags">
                   <span class="tag">ML Competition</span>
                   <span class="tag">UTokyo Matsuo-Iwasawa Lab</span>
+                  <button type="button" class="pipeline-toggle" aria-expanded="false">View pipeline</button>
                 </div>
                 <h3>Loan Default Risk Prediction</h3>
                 <p>
